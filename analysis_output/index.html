@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System - Analysis Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #e94560;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            color: #00ff88;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0,255,136,0.3);
+        }
+        header p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        nav {
+            background: #16213e;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #0f3460;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            color: #00ff88;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #1a1a2e;
+            border: 1px solid #0f3460;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: #e94560;
+            color: white;
+            border-color: #e94560;
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        section {
+            margin: 40px 0;
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #0f3460;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        section h2 {
+            color: #e94560;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0f3460;
+        }
+        section h2 span {
+            color: #00ff88;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+        section h3 {
+            color: #00BCD4;
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+        }
+        .figure-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .figure-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 2px solid #0f3460;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+        .figure-container img:hover {
+            transform: scale(1.02);
+        }
+        .figure-caption {
+            color: #aaa;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .info-box {
+            background: #16213e;
+            border-left: 4px solid #00ff88;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box.warning {
+            border-left-color: #FF9800;
+        }
+        .info-box.danger {
+            border-left-color: #F44336;
+        }
+        .equation-box {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #58a6ff;
+            font-size: 1rem;
+            overflow-x: auto;
+        }
+        .equation-box .eq-title {
+            color: #e94560;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .algo-box {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #7ee787;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #0f3460;
+        }
+        th {
+            background: #0f3460;
+            color: #00ff88;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #16213e;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .badge-green { background: #1b5e20; color: #4CAF50; }
+        .badge-orange { background: #e65100; color: #FF9800; }
+        .badge-red { background: #b71c1c; color: #ef9a9a; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .stat-card {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #0f3460;
+        }
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .stat-card .label {
+            color: #aaa;
+            margin-top: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #16213e;
+            border-top: 2px solid #0f3460;
+            color: #666;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.5rem; }
+            nav a { font-size: 0.75rem; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎓 Attendance Management System Using Face Recognition</h1>
+    <p>Complete Analysis Report — LBPH Face Recognition + Predictive Modeling</p>
+</header>
+
+<nav>
+    <a href="#q1">Q1: Predictive Model</a>
+    <a href="#q2">Q2: Concept Figures</a>
+    <a href="#q3">Q3: Algorithm</a>
+    <a href="#q4">Q4: Math Equations</a>
+    <a href="#q5">Q5: Results & Analysis</a>
+</nav>
+
+<div class="container">
+
+    <!-- STATISTICS CARDS -->
+    <div class="grid-2" style="margin-top:30px;">
+        <div class="stat-card">
+            <div class="number">25</div>
+            <div class="label">Students Analyzed</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">5</div>
+            <div class="label">Subjects Covered</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">30</div>
+            <div class="label">Days Tracked</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">13</div>
+            <div class="label">Figures Generated</div>
+        </div>
+    </div>
+
+    <!-- Q1: PREDICTIVE MODEL -->
+    <section id="q1">
+        <h2>Q1. Predictive Model Implementation <span>— LBPH + Attendance Predictor</span></h2>
+
+        <h3>Model 1: LBPH Face Recognizer (Primary)</h3>
+        <div class="info-box">
+            <strong>Local Binary Pattern Histogram (LBPH)</strong> is used for face recognition in this system.
+            It converts facial images into numerical histograms, trains a model on grayscale face images captured
+            via webcam, and during attendance it captures a face, predicts identity, and matches it against
+            stored patterns using Chi-Square distance.
+        </div>
+
+        <h3>Model 2: Attendance Prediction (Weighted Moving Average)</h3>
+        <div class="info-box">
+            Based on historical attendance patterns, the model predicts future attendance using
+            <strong>exponentially weighted moving average</strong>. It classifies students as
+            <span class="badge badge-green">Regular (≥75%)</span>,
+            <span class="badge badge-orange">Irregular (50-74%)</span>, or
+            <span class="badge badge-red">At-Risk (&lt;50%)</span>.
+        </div>
+
+        <h3>Prediction Results</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Current %</th>
+                    <th>Predicted Prob %</th>
+                    <th>Risk Level</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Banoth Mahesh</td><td>86.67</td><td>91.56</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Vivaan Patel</td><td>73.33</td><td>76.08</td><td><span class="badge badge-green">Low</span></td><td>Irregular</td></tr>
+                <tr><td>Aditya Singh</td><td>96.67</td><td>98.01</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Vihaan Kumar</td><td>83.33</td><td>79.17</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Arjun Gupta</td><td>76.67</td><td>77.01</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Sai Reddy</td><td>86.67</td><td>82.18</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Reyansh Joshi</td><td>100.00</td><td>100.00</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Ayaan Khan</td><td>80.00</td><td>71.88</td><td><span class="badge badge-orange">Medium</span></td><td>Regular</td></tr>
+                <tr><td>Krishna Iyer</td><td>96.67</td><td>97.32</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Ishaan Verma</td><td>96.67</td><td>94.86</td><td><span class="badge badge-green">Low</span></td><td>Regular</td></tr>
+                <tr><td>Priya Nair</td><td>53.33</td><td>47.62</td><td><span class="badge badge-red">High</span></td><td>Irregular</td></tr>
+                <tr><td>Ananya Das</td><td>70.00</td><td>73.41</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Diya Mehta</td><td>66.67</td><td>63.04</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Saanvi Rao</td><td>63.33</td><td>67.46</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Isha Choudhury</td><td>60.00</td><td>59.03</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Kavya Mishra</td><td>50.00</td><td>46.30</td><td><span class="badge badge-red">High</span></td><td>Irregular</td></tr>
+                <tr><td>Riya Banerjee</td><td>63.33</td><td>64.74</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Sneha Pandey</td><td>56.67</td><td>54.07</td><td><span class="badge badge-orange">Medium</span></td><td>Irregular</td></tr>
+                <tr><td>Meera Kapoor</td><td>30.00</td><td>29.71</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Pooja Bhat</td><td>40.00</td><td>40.29</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Rohan Desai</td><td>26.67</td><td>22.98</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Karan Thakur</td><td>43.33</td><td>41.89</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Nikhil Saxena</td><td>36.67</td><td>39.36</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Rahul Agarwal</td><td>23.33</td><td>20.42</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+                <tr><td>Deepak Pillai</td><td>46.67</td><td>49.05</td><td><span class="badge badge-red">High</span></td><td>At-Risk</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Q2: CONCEPT FIGURES -->
+    <section id="q2">
+        <h2>Q2. Figures Explaining Concepts & Implementation Steps</h2>
+
+        <h3>Figure 1: System Architecture Flowchart</h3>
+        <div class="figure-container">
+            <img src="fig1_system_architecture.png" alt="System Architecture">
+            <div class="figure-caption">Complete 8-step pipeline: From student registration to attendance viewing</div>
+        </div>
+
+        <h3>Figure 2: LBPH Face Recognition Algorithm</h3>
+        <div class="figure-container">
+            <img src="fig2_lbph_concept.png" alt="LBPH Concept">
+            <div class="figure-caption">Step A: Threshold neighbors against center → Step B: Create binary pattern → Step C: Build histogram feature vector</div>
+        </div>
+
+        <h3>Figure 3: Haar Cascade Face Detection Features</h3>
+        <div class="figure-container">
+            <img src="fig3_haar_cascade.png" alt="Haar Cascade Features">
+            <div class="figure-caption">Three types of Haar-like features used by the Viola-Jones face detector: Edge, Line, and Four-Rectangle</div>
+        </div>
+    </section>
+
+    <!-- Q3: ALGORITHM -->
+    <section id="q3">
+        <h2>Q3. Algorithm <span>— Step-by-Step Pseudocode</span></h2>
+
+        <h3>Algorithm 1: Face Registration & Training</h3>
+        <div class="algo-box">Input : Student Enrollment ID, Name
+Output: Trained LBPH model (Trainner.yml)
+
+Step 1:  START
+Step 2:  INPUT enrollment_id, student_name
+Step 3:  INITIALIZE camera = cv2.VideoCapture(0)
+Step 4:  LOAD haar_cascade = CascadeClassifier(xml_file)
+Step 5:  SET sample_count = 0
+Step 6:  WHILE sample_count < 50 DO
+           a. READ frame from camera
+           b. CONVERT frame to grayscale
+           c. DETECT faces = haar_cascade.detectMultiScale(gray)
+           d. FOR each face (x, y, w, h) in faces:
+                i.   CROP face_roi = gray[y:y+h, x:x+w]
+                ii.  SAVE face_roi as image file
+                iii. sample_count += 1
+           e. DISPLAY frame with rectangle
+         END WHILE
+Step 7:  SAVE student details to CSV
+Step 8:  CREATE LBPH recognizer
+Step 9:  FOR each saved face image:
+           a. CONVERT image to grayscale numpy array
+           b. EXTRACT enrollment_id from filename
+           c. COMPUTE LBP features for each pixel
+           d. BUILD histogram for each grid region
+         END FOR
+Step 10: TRAIN recognizer with (faces[], ids[])
+Step 11: SAVE model as Trainner.yml
+Step 12: STOP</div>
+
+        <h3>Algorithm 2: Automatic Attendance</h3>
+        <div class="algo-box">Input : Subject name, Trained model
+Output: Attendance CSV file
+
+Step 1:  START
+Step 2:  INPUT subject_name
+Step 3:  LOAD trained LBPH model (Trainner.yml)
+Step 4:  LOAD haar_cascade classifier
+Step 5:  LOAD student details from CSV
+Step 6:  INITIALIZE attendance = empty DataFrame
+Step 7:  SET timeout = current_time + 20 seconds
+Step 8:  WHILE current_time < timeout DO
+           a. READ frame from camera
+           b. CONVERT frame to grayscale
+           c. DETECT faces in frame
+           d. FOR each face (x, y, w, h):
+                i.   PREDICT id, confidence = recognizer.predict()
+                ii.  IF confidence < 70 THEN
+                       → LOOKUP name from student details
+                       → ADD (id, name) to attendance
+                       → DRAW green rectangle
+                     ELSE
+                       → MARK as "Unknown"
+                       → DRAW red rectangle
+                     END IF
+           e. REMOVE duplicate entries
+         END WHILE
+Step 9:  ADD date column to attendance
+Step 10: SAVE attendance to CSV file
+Step 11: DISPLAY attendance in tabular format
+Step 12: STOP</div>
+
+        <h3>Algorithm 3: Attendance Prediction</h3>
+        <div class="algo-box">Input : Historical attendance data (binary: 0/1 per day)
+Output: Predicted attendance probability, risk category
+
+Step 1: START
+Step 2: LOAD attendance history x[] for student
+Step 3: COMPUTE exponential weights:
+          w_i = e^(0.05 × i) for i = 0, 1, ..., n-1
+Step 4: COMPUTE weighted probability:
+          P = Σ(w_i × x_i) / Σ(w_i)
+Step 5: PREDICT next K days using Bernoulli(P)
+Step 6: CLASSIFY student:
+          IF P ≥ 0.75 → category = "Regular"
+          ELSE IF P ≥ 0.50 → category = "Irregular"
+          ELSE → category = "At-Risk"
+Step 7: OUTPUT prediction, category, and risk level
+Step 8: STOP
+
+Time Complexity:  O(N) per student, O(N×S) for all students
+Space Complexity: O(N) for history storage</div>
+
+        <div class="figure-container">
+            <img src="fig4_algorithm.png" alt="Algorithm Visualization">
+            <div class="figure-caption">Figure 4: Complete algorithm pseudocode visualization</div>
+        </div>
+    </section>
+
+    <!-- Q4: MATHEMATICAL EQUATIONS -->
+    <section id="q4">
+        <h2>Q4. Mathematical Equations</h2>
+
+        <div class="equation-box">
+            <div class="eq-title">1. Local Binary Pattern (LBP) Computation</div>
+            LBP(x_c, y_c) = Σ(p=0 to P-1) s(g_p − g_c) × 2^p
+
+            where: s(x) = { 1, if x ≥ 0
+                           { 0, if x &lt; 0
+
+            P = number of sampling points (8)
+            g_p = intensity of neighbor pixel p
+            g_c = intensity of center pixel
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">2. Histogram Comparison — Chi-Square Distance</div>
+            χ²(H₁, H₂) = Σ(i=1 to N) [ (H₁(i) − H₂(i))² / (H₁(i) + H₂(i)) ]
+
+            H₁ = histogram of test image
+            H₂ = histogram of training image
+            N  = 256 bins (standard LBP)
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">3. Haar Cascade — Integral Image</div>
+            ii(x, y) = Σ(x'≤x, y'≤y) i(x', y')
+
+            Sum of rectangle ABCD:
+            S = ii(D) + ii(A) − ii(B) − ii(C)
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">4. Confidence Score (LBPH Decision Rule)</div>
+            Confidence = min( χ²(H_test, H_train_i) )  for all training samples i
+
+            IF Confidence &lt; 70  →  RECOGNIZED (mark present)
+            IF Confidence ≥ 70  →  UNKNOWN (do not mark)
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">5. Attendance Prediction — Weighted Moving Average</div>
+            P(attend) = [ Σ(i=0 to n-1) w_i × x_i ] / [ Σ(i=0 to n-1) w_i ]
+
+            w_i = e^(0.05 × i)     (exponential weights — recent days weighted more)
+            x_i ∈ {0, 1}           (absent / present)
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">6. Attendance Percentage</div>
+            A% = (Days_Present / Total_Days) × 100
+        </div>
+
+        <div class="equation-box">
+            <div class="eq-title">7. AdaBoost Cascade Classifier</div>
+            Feature Value = Σ(white pixels) − Σ(dark pixels)
+
+            H(x) = sign( Σ(t=1 to T) α_t × h_t(x) )
+
+            α_t = weight of weak classifier t
+        </div>
+
+        <div class="figure-container">
+            <img src="fig5_mathematical_equations.png" alt="Math Equations Visualization">
+            <div class="figure-caption">Figure 5: Visualization of all mathematical equations (LBP weights, Chi-Square, Integral Image, Confidence, Exponential Weights, Attendance %)</div>
+        </div>
+    </section>
+
+    <!-- Q5: RESULTS & ANALYSIS -->
+    <section id="q5">
+        <h2>Q5. Results and Analysis <span>— 8 Figures</span></h2>
+
+        <h3>Subject-wise Summary</h3>
+        <table>
+            <thead>
+                <tr><th>Subject</th><th>Regular</th><th>Irregular</th><th>At-Risk</th><th>Average %</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Mathematics</td><td>9</td><td>7</td><td>9</td><td>60.4%</td></tr>
+                <tr><td>Physics</td><td>12</td><td>6</td><td>7</td><td>65.2%</td></tr>
+                <tr><td>Chemistry</td><td>9</td><td>10</td><td>6</td><td>62.7%</td></tr>
+                <tr><td>English</td><td>8</td><td>11</td><td>6</td><td>61.3%</td></tr>
+                <tr><td>Computer Science</td><td>8</td><td>9</td><td>8</td><td>60.7%</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Figure 6: Subject-wise Attendance Distribution</h3>
+        <div class="figure-container">
+            <img src="fig6_subject_analysis.png" alt="Subject Analysis">
+            <div class="figure-caption">Bar charts showing Regular, Irregular, and At-Risk distribution for each subject</div>
+        </div>
+
+        <h3>Figure 7: Daily Attendance Trend</h3>
+        <div class="figure-container">
+            <img src="fig7_daily_trend.png" alt="Daily Trend">
+            <div class="figure-caption">30-day attendance rate trends across all 5 subjects</div>
+        </div>
+
+        <h3>Figure 8: Prediction Analysis</h3>
+        <div class="figure-container">
+            <img src="fig8_prediction_analysis.png" alt="Prediction Analysis">
+            <div class="figure-caption">Left: Current vs Predicted attendance scatter plot — Right: Risk level distribution</div>
+        </div>
+
+        <h3>Figure 9: Attendance Heatmap (Mathematics)</h3>
+        <div class="figure-container">
+            <img src="fig9_heatmap.png" alt="Heatmap">
+            <div class="figure-caption">Student × Day heatmap — Green = Present, Red = Absent</div>
+        </div>
+
+        <h3>Figure 10: Overall System Statistics (Pie Charts)</h3>
+        <div class="figure-container">
+            <img src="fig10_pie_charts.png" alt="Pie Charts">
+            <div class="figure-caption">Category distribution, Face recognition accuracy, and Prediction risk distribution</div>
+        </div>
+
+        <h3>Figure 11: Attendance Distribution (Box Plot)</h3>
+        <div class="figure-container">
+            <img src="fig11_boxplot.png" alt="Box Plot">
+            <div class="figure-caption">Statistical spread of attendance percentages across subjects with 75% threshold line</div>
+        </div>
+
+        <h3>Figure 12: Cumulative Attendance Trend</h3>
+        <div class="figure-container">
+            <img src="fig12_cumulative_trend.png" alt="Cumulative Trend">
+            <div class="figure-caption">Cumulative % over 30 days for Regular, Irregular, and At-Risk students</div>
+        </div>
+
+        <h3>Figure 13: Subject Correlation Matrix</h3>
+        <div class="figure-container">
+            <img src="fig13_correlation.png" alt="Correlation Matrix">
+            <div class="figure-caption">Pearson correlation coefficients between attendance patterns across subjects</div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>Attendance Management System Using Face Recognition — Analysis Report</p>
+    <p>Generated using Python, OpenCV (LBPH + Haar Cascade), Matplotlib, Pandas, NumPy</p>
+</footer>
+
+</body>
+</html>

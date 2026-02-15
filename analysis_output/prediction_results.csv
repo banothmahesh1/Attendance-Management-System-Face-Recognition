@@ -1,0 +1,26 @@
+Enrollment,Name,Current_%,Predicted_Prob,Next_5_Days,Predicted_%_After_5,Category,Risk_Level
+ENR1001,Aarav Sharma,86.67,91.56,"[1, 1, 1, 1, 1]",88.57,Regular,Low
+ENR1002,Vivaan Patel,73.33,76.08,"[1, 1, 0, 1, 0]",71.43,Irregular,Low
+ENR1003,Aditya Singh,96.67,98.01,"[1, 1, 1, 1, 1]",97.14,Regular,Low
+ENR1004,Vihaan Kumar,83.33,79.17,"[1, 1, 1, 1, 1]",85.71,Regular,Low
+ENR1005,Arjun Gupta,76.67,77.01,"[0, 1, 0, 1, 0]",71.43,Regular,Low
+ENR1006,Sai Reddy,86.67,82.18,"[1, 1, 0, 1, 0]",82.86,Regular,Low
+ENR1007,Reyansh Joshi,100.0,100.0,"[1, 1, 1, 1, 1]",100.0,Regular,Low
+ENR1008,Ayaan Khan,80.0,71.88,"[1, 1, 1, 0, 0]",77.14,Regular,Medium
+ENR1009,Krishna Iyer,96.67,97.32,"[1, 1, 1, 1, 1]",97.14,Regular,Low
+ENR1010,Ishaan Verma,96.67,94.86,"[1, 1, 1, 1, 0]",94.29,Regular,Low
+ENR1011,Priya Nair,63.33,66.27,"[1, 1, 1, 0, 1]",65.71,Irregular,Medium
+ENR1012,Ananya Das,63.33,65.3,"[0, 1, 1, 1, 1]",65.71,Irregular,Medium
+ENR1013,Diya Mehta,43.33,43.32,"[0, 0, 0, 0, 0]",37.14,At-Risk,High
+ENR1014,Saanvi Rao,70.0,72.2,"[0, 0, 1, 1, 1]",68.57,Irregular,Medium
+ENR1015,Isha Choudhury,50.0,49.88,"[0, 1, 1, 0, 0]",48.57,Irregular,High
+ENR1016,Kavya Mishra,56.67,60.22,"[1, 0, 0, 1, 1]",57.14,Irregular,Medium
+ENR1017,Riya Banerjee,46.67,50.23,"[0, 0, 1, 1, 1]",48.57,At-Risk,Medium
+ENR1018,Sneha Pandey,50.0,57.07,"[0, 1, 1, 0, 1]",51.43,Irregular,Medium
+ENR1019,Meera Kapoor,36.67,32.55,"[1, 0, 0, 0, 0]",34.29,At-Risk,High
+ENR1020,Pooja Bhat,16.67,22.01,"[1, 0, 0, 0, 0]",17.14,At-Risk,High
+ENR1021,Rohan Desai,13.33,14.99,"[1, 0, 0, 0, 0]",14.29,At-Risk,High
+ENR1022,Karan Thakur,26.67,31.36,"[1, 1, 0, 0, 1]",31.43,At-Risk,High
+ENR1023,Nikhil Saxena,16.67,18.43,"[1, 0, 0, 0, 1]",20.0,At-Risk,High
+ENR1024,Rahul Agarwal,40.0,34.72,"[0, 0, 1, 0, 0]",37.14,At-Risk,High
+ENR1025,Deepak Pillai,40.0,42.21,"[0, 0, 0, 0, 0]",34.29,At-Risk,High
