@@ -1,38 +1,161 @@
+# Face Based Attendance Management System
 
-# Face based attendance system using python and openCV
+A full-stack attendance management system that uses **face recognition** to automatically identify and mark student attendance in real time.
 
-[![forthebadge made-with-python](http://ForTheBadge.com/images/badges/made-with-python.svg)](https://www.python.org/)                 
-[![Python 3.9](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/downloads/release/python-390/) 
+Built with **Python**, **OpenCV**, **Flask**, **Next.js**, and **MongoDB**.
 
-### What steps you have to follow??
-- Download or clone my Repository to your device
-- type `pip install -r requirements.txt` in command prompt(this will install required package for project)
-- Create a `TrainingImage` folder in a project folder.
-- open `attendance.py` and `automaticAttendance.py`, change all the path according to your system
-- Run `attandance.py` file
+[![Made with Python](http://ForTheBadge.com/images/badges/made-with-python.svg)](https://www.python.org/)
 
-### Project flow & explaination
-- After you run the project you have to register your face so that system can identify you, so click on register new student
-- After you click a small window will pop up in that you have to enter you ID and name and then click on `Take Image` button
-- After clicking `Take Image` button A camera window will pop up and it will detect your Face and take upto 50 Images(you can change the number of Image it can take) and stored in the folder named `TrainingImage`. more you give the image to system, the better it will perform while recognising the face.
-- Then you have to click on `Train Image` button, It will train the model and convert all the Image into numeric format so that computer can understand. we are training the image so that next time when we will show the same face to the computer it will easily identify the face.
-- It will take some time(depends on you system).
-- After training model click on `Automatic Attendance` ,you have to enter the subject name and then it can fill attendace by your face using our trained model.
-- it will create `.csv` file for every subject you enter and seperate every `.csv` file according the subject
-- You can view the attendance after clicking `View Attendance` button. It will show record in tabular format.
+---
 
-### Screenshots
+## Features
 
-### Simple UI
-<img src='https://github.com/Patelrahul4884/Attendance-Management-system-using-face-recognition/blob/master/Project%20Snap/1.PNG'>
+- **Face Recognition** — Real-time face detection and recognition using DeepFace (Facenet512) and MTCNN
+- **Student Registration** — Register students with multi-angle face capture (front, left, right, up, down)
+- **Live Attendance** — Start a session, point the camera, and attendance is marked automatically
+- **Role-Based Access** — Separate dashboards for students and teachers
+- **Attendance Records** — View, filter, and export attendance data as CSV
+- **Demo Mode** — Test face recognition without creating a session
 
-### While taking Image
-![Screenshot (103)](https://user-images.githubusercontent.com/26384517/86820502-c7f44500-c0a6-11ea-9530-6317ec2059d9.png)
+---
 
-## While taking Attendance
-![Screenshot (91)](https://user-images.githubusercontent.com/26384517/86821090-9465ea80-c0a7-11ea-9680-777923663d0c.png)
+## Tech Stack
 
-## Attendance in tabular format 
-<img src='https://github.com/Patelrahul4884/Attendance-Management-system-using-face-recognition/blob/master/Project%20Snap/7.PNG'>
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 15, React 19, Tailwind CSS |
+| Backend | Flask, Flask-CORS, Flask-Bcrypt |
+| Face Recognition | DeepFace (Facenet512), MTCNN, OpenCV |
+| Database | MongoDB |
+| Auth | Email/password with bcrypt hashing |
 
-## Just follow me and Star⭐ my repository
+---
+
+## Project Structure
+
+```
+├── backend/                  # Flask API server
+│   ├── app.py                # Main app with model manager
+│   ├── recognition.py        # Face recognition logic
+│   ├── auth/routes.py        # Signup, signin, logout
+│   ├── student/              # Student registration, update, demo, attendance
+│   └── teacher/              # Teacher attendance session management
+├── frontend/                 # Next.js web app
+│   └── app/
+│       ├── page.tsx           # Landing page
+│       ├── signin/            # Sign in page
+│       ├── signup/            # Sign up page
+│       ├── dashboard/         # Student dashboard
+│       ├── student/           # Registration, update, demo, view attendance
+│       └── teacher/           # Teacher dashboard, start session, update
+├── TrainingImageLabel/        # Trained model output
+├── haarcascade_frontalface_default.xml
+└── requirements.txt
+```
+
+---
+
+## Prerequisites
+
+- **Python 3.10+**
+- **Node.js 18+**
+- **MongoDB** (Community Server running locally on port 27017)
+
+---
+
+## Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/banothmahesh1/Attendance-Management-System-Face-Recognition.git
+cd Attendance-Management-System-Face-Recognition
+```
+
+### 2. Backend setup
+
+```bash
+cd backend
+pip install -r requirements.txt
+```
+
+### 3. Frontend setup
+
+```bash
+cd frontend
+npm install
+```
+
+### 4. Start MongoDB
+
+Make sure MongoDB is running on `localhost:27017`. On Windows:
+
+```bash
+net start MongoDB
+```
+
+---
+
+## Running the Application
+
+### Start the backend (Flask)
+
+```bash
+cd backend
+python app.py
+```
+
+The backend starts on **http://localhost:5000**. It loads MTCNN and Facenet512 models on startup (takes ~10 seconds).
+
+### Start the frontend (Next.js)
+
+```bash
+cd frontend
+npm run dev
+```
+
+The frontend starts on **http://localhost:3000**.
+
+---
+
+## How It Works
+
+1. **Sign Up** — Create a student or teacher account
+2. **Register Face** — Capture 5 face images from different angles (front, left, right, up, down)
+3. **Create Session** (Teacher) — Set date, subject, department, year, and division
+4. **Start Recognition** — The camera detects faces and matches them against registered students
+5. **View Attendance** — Filter by date, subject, or student and export records
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/signup` | Register new user |
+| POST | `/api/signin` | Sign in |
+| POST | `/api/logout` | Logout |
+| POST | `/api/register-student` | Register student with face images |
+| GET | `/api/students` | List students |
+| PUT | `/api/students/:id` | Update student |
+| DELETE | `/api/students/:id` | Delete student |
+| POST | `/api/attendance/create_session` | Create attendance session |
+| POST | `/api/attendance/real-mark` | Mark attendance via face recognition |
+| GET | `/api/attendance` | Get attendance records |
+| GET | `/api/attendance/export` | Export attendance as CSV |
+| POST | `/api/demo/recognize` | Demo face recognition |
+| GET | `/health` | Server health check |
+
+---
+
+## License
+
+This project is for educational purposes.
+
+---
+
+## Author
+
+**Banoth Mahesh**
+
+If you found this useful, give it a ⭐!
